@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package orderbook;
+
+option go_package = "github.com/cooplen/orderbook/pkg/proto";
+
+// a single order in the system
+message Order {
+    string id = 1;
+    string symbol = 2;
+    int32 quantity = 3;
+    double price = 4;
+    string side = 5;
+}
+
+// request to create a new order
+message CreateOrderRequest {
+    string symbol = 1;
+    int32 quantity = 2;
+    double price = 3;
+    string side = 4;
+}
+
+// what the server sends back
+message CreateOrderResponse {
+    Order order = 1;
+    string error = 2;
+}
+
+// defines gRPC methods
+service OrderService {
+    rpc CreateOrder(CreateOrderRequest) returns (CreateOrderResponse);
+}
